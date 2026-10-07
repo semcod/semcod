@@ -9,6 +9,15 @@ from .core import Harp
 
 
 def main():
+    try:
+        from .autoupdate import check_for_updates
+        check_for_updates("semcod")
+    except Exception:
+        try:
+            from semcod.autoupdate import check_for_updates
+            check_for_updates("semcod")
+        except Exception:
+            pass
     """Main CLI entry point."""
     parser = argparse.ArgumentParser(
         description="Harp - Musical string manipulation tool"
